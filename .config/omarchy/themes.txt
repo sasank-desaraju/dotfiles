@@ -1,0 +1,20 @@
+# Omarchy extra themes (installed 2026-09-07)
+# Each line is a git repo installed into ~/.config/omarchy/themes/
+# (<name>|<repo-url>). Reinstall with:
+#   while IFS='|' read -r name url; do
+#     case "$name" in \#*|"") continue;; esac
+#     [ -d ~/.config/omarchy/themes/"$name" ] || git clone -- "$url" ~/.config/omarchy/themes/"$name"
+#   done < ~/.config/omarchy/themes.txt
+# Or one at a time: omarchy theme install <repo-url>
+# NOTE: omarchy.org lists eldritch as https://github.com/eldritch-theme/omarchy
+# but that repo 404s; using the OldJobobo fork below instead.
+aetheria|https://github.com/JJDizz1L/aetheria
+archwave|https://github.com/davidguttman/archwave
+eldritch|https://github.com/OldJobobo/omarchy-eldritch-theme
+event-horizon|https://github.com/OldJobobo/omarchy-event-horizon-theme
+ghost-pastel|https://github.com/row-huh/omarchy-ghost-pastel-theme
+japan-night|https://github.com/devgtv/omarchy-japan-night-theme
+nagai-poolside|https://github.com/somerocketeer/omarchy-nagai-poolside-theme
+periphery|https://github.com/r-bart/omarchy-periphery-theme
+terminus|https://github.com/r-bart/omarchy-terminus-theme
+vulkanite|https://github.com/kyerpotts/omarchy-vulkanite-theme
