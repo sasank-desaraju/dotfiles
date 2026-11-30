@@ -1,0 +1,49 @@
+-- Personal compatibility layer: retain global workspaces with Omarchy 4.5.
+-- Load BEFORE default.hypr.omarchy so its per-monitor reconciler never starts.
+require("default.hypr.helpers")
+local M = { slots = 10 }
+function M.focus(slot, monitor_name)
+  return hl.dsp.focus({ workspace = tostring(slot) })
+end
+function M.move_window(slot, follow)
+  return hl.dsp.window.move({ workspace = tostring(slot), follow = follow ~= false })
+end
+function M.move_to_monitor(direction)
+  return hl.dsp.workspace.move({ monitor = direction })
+end
+function M.move_window_to_monitor(direction)
+  return hl.dsp.window.move({ monitor = direction })
+end
+function M.workspace_id(monitor, slot) return slot end
+function M.reconcile() end
+o.workspaces = M
+package.loaded["default.hypr.monitor-workspaces"] = M
+
+-- The stock bar reads this mapping: block zero everywhere means global 1-10.
+local function global_bar_numbers()
+  local dir = (os.getenv("XDG_STATE_HOME") or os.getenv("HOME") .. "/.local/state") .. "/omarchy"
+  local path = dir .. "/monitor-workspaces"
+  local old = io.open(path, "r")
+  if old then
+    local text = old:read("*a")
+    old:close()
+    local backup_path = path .. ".before-global"
+    local existing = io.open(backup_path, "r")
+    if existing then existing:close() else
+      local backup = io.open(backup_path, "w")
+      if backup then backup:write(text); backup:close() end
+    end
+  end
+  local file = io.open(path, "w")
+  if file then
+    for _, monitor in ipairs(hl.get_monitors()) do
+      file:write("0\t" .. monitor.name .. "\tglobal-" .. monitor.name .. "\n")
+    end
+    file:close()
+  end
+end
+hl.on("config.reloaded", global_bar_numbers)
+hl.on("hyprland.start", global_bar_numbers)
+hl.on("monitor.added", global_bar_numbers)
+hl.on("monitor.removed", global_bar_numbers)
+return M
